@@ -1532,3 +1532,54 @@ The current computational experiment does not implement the complete proposed DG
 
 A data-driven vessel schedule recovery study that uses historical port-call records, controlled disruption scenarios, and five mathematical recovery policies to evaluate cascading schedule delays and present comparative results through an interactive decision-support dashboard.
 
+
+
+---
+
+## Independent Research Audit — December 2026
+
+The project includes an independent recovery verification
+pipeline and an adaptive elapsed-time-bounded sensitivity model.
+
+| Verification metric | Result |
+|---|---:|
+| Independently replayed call-level records | 48,320 |
+| Maximum primary replay error | 0.0 hours |
+| Mismatched primary records | 0 |
+| Mathematical validation checks | 13/13 |
+| Primary simulated delay reduction | 58.98% |
+| Fixed-credit bounded reduction | 55.18% |
+| Adaptive bounded reduction | 56.33% |
+| Adaptive P2 versus P1 monotonicity violations | 0 |
+
+### Research improvements
+
+- Independently reconstructed the deterministic recovery recurrence.
+- Identified the limitations of fixed-credit bounded replay.
+- Implemented state-dependent adaptive bounded recovery.
+- Added mathematical and experimental regression tests.
+- Integrated comparative results into the Streamlit dashboard.
+- Preserved historical research scripts and outputs.
+
+### Reproduce the audited results
+
+```bash
+python -m pip install -r requirements-research.txt
+python scripts/verify_project.py
+python -m pytest tests -v
+```
+
+### Technical documentation
+
+- [Independent verification report](docs/verification-report.md)
+- [Mathematical formulation](docs/mathematical-formulation.md)
+- [Reproducibility guide](docs/reproducibility.md)
+- [Research limitations](docs/limitations.md)
+
+The reported improvements are simulated outcomes under
+specified mathematical assumptions, not measured
+real-world operational improvements.
+
+The adaptive bounded model is an additional sensitivity
+experiment. The original primary research results
+remain unchanged.

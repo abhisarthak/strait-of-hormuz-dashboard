@@ -1,43 +1,58 @@
-STRAIT OF HORMUZ — BUILD 9 DECISION LAB PATCH
+STRAIT OF HORMUZ
+MARITIME INTELLIGENCE AND RESEARCH DASHBOARD
+December 2026 Audited Research Release
 
-This patch updates only:
-  strait_of_hormuz_v2/app.py
+1. Create a Python virtual environment
 
-It uses the existing Script 98 result loader and the existing precomputed CSV outputs.
-It does NOT modify:
-  - services/simulation.py
-  - services/live_data.py
-  - Script 98 CSV outputs
-  - original research scripts
-  - AIS/news/energy integrations
-  - status.json
+   python -m venv .venv
 
-What changed in Research Simulation:
-- Clear scenario configuration for existing shock and affected-share values.
-- Criterion-based ranking of the five stored recovery policies.
-- Ranking criteria: M02 mean departure delay, M05 P90 delay, M07A unrecovered calls,
-  M07B unrecovered vessels, and M06 paired recovery benefit.
-- Selected policy rank and best result under the chosen criterion.
-- Selected-policy vs no-recovery comparison.
-- Existing call-level, vessel-level, Script 77 sensitivity and validation tabs retained.
+2. Activate the environment
 
-Important:
-- This is a decision-support view over precomputed Script 98 outputs.
-- It does not rerun the model or support arbitrary shock values.
-- "Best" means best under the selected metric for the selected scenario only.
-- Script 77 remains sensitivity analysis, not operational recovery capacity.
+   macOS/Linux:
+   source .venv/bin/activate
 
-INSTALL
-1. Stop Streamlit with Ctrl+C.
-2. Back up the current app:
-   cd ~/Strait_of_Hormuz_Research
-   cp strait_of_hormuz_v2/app.py strait_of_hormuz_v2/app_build8_backup.py
-3. Extract this ZIP into the project root:
-   unzip -o ~/Downloads/strait_of_hormuz_build9_decision_lab.zip -d ~/Strait_of_Hormuz_Research
-4. Compile and run:
-   cd ~/Strait_of_Hormuz_Research/strait_of_hormuz_v2
-   ../.venv/bin/python -m py_compile app.py
-   ../.venv/bin/python -m streamlit run app.py
+   Windows:
+   .venv\Scripts\activate
 
-Rollback:
-   cp app_build8_backup.py app.py
+3. Install dependencies
+
+   python -m pip install -r requirements.txt
+   python -m pip install -r requirements-research.txt
+
+4. Reproduce the independent research audit
+
+   python scripts/verify_project.py
+
+5. Run automated tests
+
+   python -m pytest tests -v
+
+6. Launch the dashboard
+
+   python -m streamlit run strait_of_hormuz_v2/app.py
+
+REFERENCE ENVIRONMENT
+
+Python 3.13.9
+See requirements-lock.txt for the audit environment.
+
+VERIFIED RESEARCH RESULTS
+
+Primary simulated delay reduction: 58.98%
+Fixed-credit bounded reduction: 55.18%
+Adaptive bounded reduction: 56.33%
+
+Independent replay: 48,320 records
+Primary replay mismatches: 0
+Mathematical validation: 13/13
+Automated tests: 31 passed
+
+IMPORTANT
+
+Research results are hypothetical simulation outcomes,
+not measured real-world operational improvements.
+
+External intelligence feeds depend on source availability.
+
+See docs/reproducibility.md and docs/limitations.md
+for further information.

@@ -1,0 +1,14 @@
+Check,Passed
+Unbounded recurrence reproduced,True
+Expected record count,True
+Unique experimental keys,True
+No negative delays,True
+No negative recovery,True
+Recovery within available delay,True
+Recovery within elapsed-time cap,True
+Bounded delay not below unbounded delay,True
+P2 dominates or ties P1,True
+P1 dominates or ties P3,True
+P2 dominates or ties P4,True
+P4 dominates or ties P3,True
+P0 unchanged,True

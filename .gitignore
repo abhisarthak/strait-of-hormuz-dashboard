@@ -6,3 +6,11 @@ __pycache__/
 .env
 .streamlit/secrets.toml
 outputs/tables/35_extended_replication_call_results.csv
+
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local dashboard development snapshots
+strait_of_hormuz_v2/app_before_*.py
+strait_of_hormuz_v2/app_build*_backup.py

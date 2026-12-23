@@ -1516,3 +1516,10 @@ elif page == "6 · Methodology & Limits":
     st.caption("Reference documents are retained in the Project Library: frozen protocol v1.1, Script 98 report, and simulation findings presentation.")
 
 st.sidebar.caption("Sources and data freshness are shown in each section. Missing external data is never replaced with synthetic values.")
+
+
+# Independent research audit section
+from services.research_audit import render_research_audit
+
+st.divider()
+render_research_audit()
