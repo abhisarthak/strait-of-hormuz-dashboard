@@ -14,3 +14,12 @@ htmlcov/
 # Local dashboard development snapshots
 strait_of_hormuz_v2/app_before_*.py
 strait_of_hormuz_v2/app_build*_backup.py
+
+# Private LLM configuration
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Local IDE configuration
+.vscode/
