@@ -1,7 +1,2 @@
-streamlit>=1.38
-pandas>=2.1
-numpy>=1.26
-plotly>=5.22
-requests>=2.32
-feedparser>=6.0
-python-dotenv>=1.0
+# Use the verified repository-wide dependencies.
+-r ../requirements.txt
