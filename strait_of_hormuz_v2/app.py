@@ -195,15 +195,7 @@ def render_hormuz_map(height=720, ais_vessels=None):
     map_html = map_html.replace("__AIS_PLACEHOLDER__", ais_json)
     components.html(map_html, height=height, scrolling=False)
 
-pages = [
-    "Overview",
-    "1 · Live Situation",
-    "2 · Vessel Traffic",
-    "3 · News & Events",
-    "4 · Energy Impact",
-    "5 · Research Simulation",
-    "6 · Methodology & Limits",
-]
+pages = ['Overview', '1 · Live Situation', '2 · Vessel Traffic', '3 · News & Events', '4 · Energy Impact', '5 · Research Simulation', '6 · Methodology & Limits', '7 · AI Decision Intelligence']
 with st.sidebar:
     st.markdown("## 🌊 HORMUZ / INTEL")
     st.caption("MARITIME RESEARCH DASHBOARD · IIT KHARAGPUR")
@@ -1515,11 +1507,17 @@ elif page == "6 · Methodology & Limits":
     st.write("Python 3.13.9, Pandas, NumPy and Matplotlib were used in the experiment workflow. Version 2 dashboard uses Streamlit, Plotly, Pandas and optional requests/feedparser integrations.")
     st.caption("Reference documents are retained in the Project Library: frozen protocol v1.1, Script 98 report, and simulation findings presentation.")
 
+
+elif page == "7 · AI Decision Intelligence":
+    from services.decision_workspace import render_decision_workspace
+    render_decision_workspace()
+
 st.sidebar.caption("Sources and data freshness are shown in each section. Missing external data is never replaced with synthetic values.")
 
 
 # Independent research audit section
-from services.research_audit import render_research_audit
+if page == "5 · Research Simulation":
+    from services.research_audit import render_research_audit
 
-st.divider()
-render_research_audit()
+    st.divider()
+    render_research_audit()
