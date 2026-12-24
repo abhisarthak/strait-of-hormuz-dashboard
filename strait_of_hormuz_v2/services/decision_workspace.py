@@ -1,3 +1,12 @@
+import os
+import time
+
+from src.maritime_agent.access import (
+    verify_access_code,
+    check_request,
+    MAX_REQUESTS,
+)
+
 import pandas as pd
 import plotly.express as px
 import streamlit as st
@@ -359,6 +368,38 @@ def render_ai_workspace():
 
     st.subheader("Ask the maritime AI assistant")
 
+    expected_code = os.getenv("MARITIME_DEMO_ACCESS_CODE")
+
+    if not expected_code:
+        st.info(
+            "Live AI demonstration access is not configured. "
+            "The structured workspace remains available."
+        )
+        return
+
+    provided_code = st.text_input(
+        "AI demonstration access code",
+        type="password",
+        key="maritime_demo_access_input",
+    )
+
+    if not verify_access_code(provided_code, expected_code):
+        st.session_state.pop("maritime_ai_result", None)
+        st.info(
+            "Live AI access is restricted. "
+            "Contact the researcher for a demonstration."
+        )
+        return
+
+    request_count = st.session_state.get(
+        "maritime_ai_request_count", 0
+    )
+
+    st.caption(
+        f"AI requests remaining in this session: "
+        f"{max(0, MAX_REQUESTS - request_count)}"
+    )
+
     st.info(
         "Natural-language interpretation uses an external "
         "LLM. Submit only synthetic or approved information. "
@@ -409,6 +450,31 @@ def render_ai_workspace():
             st.warning("Enter a maritime business question.")
 
         else:
+
+            now = time.monotonic()
+
+            allowed, message = check_request(
+                question,
+                st.session_state.get(
+                    "maritime_ai_request_count", 0
+                ),
+                st.session_state.get(
+                    "maritime_ai_last_request"
+                ),
+                now,
+            )
+
+            if not allowed:
+                st.warning(message)
+                return
+
+            st.session_state["maritime_ai_request_count"] = (
+                st.session_state.get(
+                    "maritime_ai_request_count", 0
+                ) + 1
+            )
+
+            st.session_state["maritime_ai_last_request"] = now
 
             try:
 
