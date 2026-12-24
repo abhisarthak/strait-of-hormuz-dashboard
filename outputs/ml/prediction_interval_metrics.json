@@ -1,0 +1,11 @@
+{
+  "proper_training_records": 580,
+  "calibration_records": 199,
+  "calibration_boundary_exclusions": 17,
+  "test_records": 202,
+  "nominal_coverage_pct": 90.0,
+  "observed_coverage_pct": 91.58415841584159,
+  "interval_radius_hours": 21.65833333333333,
+  "mean_interval_width_hours": 41.01320132013201,
+  "interval_model_test_mae_hours": 9.162623762376237
+}
