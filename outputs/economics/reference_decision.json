@@ -1,0 +1,24 @@
+{
+  "inputs": {
+    "delay_cost_per_hour": 500.0,
+    "recovery_budget": 10000.0,
+    "maximum_cvar_delay": 35.0,
+    "risk_aversion": 0.0
+  },
+  "decision": {
+    "status": "optimal",
+    "recommended_policy": "R76-03-PROP-25-CAP6",
+    "feasible_policies": 5,
+    "expected_cost": 7530.123983765411,
+    "risk_adjusted_cost": 7530.123983765411,
+    "expected_net_benefit": 2931.2171832592912,
+    "expected_delay_hours": 11.060247967530822,
+    "cvar95_delay_hours": 21.47162484707525,
+    "recovery_cost": 2000.0,
+    "cost_basis": "Hypothetical USD per assessed port-call outcome",
+    "method": "Exact finite-policy enumeration",
+    "requires_human_approval": true
+  },
+  "financial_assumptions": "Hypothetical",
+  "scenario_source": "outputs/stochastic/policy_risk_summary.csv"
+}
