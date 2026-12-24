@@ -1,0 +1,21 @@
+{
+  "scenario": {
+    "exposure": 0.25,
+    "shock_hours": 24.0,
+    "severity_spread": 0.5,
+    "recovery_min": 0.5,
+    "recovery_max": 1.0,
+    "replications": 5000,
+    "seed": 20261224,
+    "shared_severity": true,
+    "vessel_correlation": 0.0
+  },
+  "network_calls": 604,
+  "vessels": 155,
+  "eligible_transitions": 271,
+  "expected_affected_transitions": 67.75,
+  "observed_mean_affected_transitions": 67.801,
+  "mean_recovery_effectiveness": 0.750157068962568,
+  "simulated_call_policy_outcomes": 15100000,
+  "interpretation": "Conditional stochastic stress test; not a calibrated geopolitical forecast"
+}
