@@ -1,8 +1,11 @@
-STRAIT OF HORMUZ
-MARITIME INTELLIGENCE AND RESEARCH DASHBOARD
-December 2026 Audited Research Release
+AGENTIC MARITIME RISK INTELLIGENCE
+December 2026
 
-1. Create a Python virtual environment
+REFERENCE ENVIRONMENT
+
+Python 3.13.9
+
+1. Create a virtual environment
 
    python -m venv .venv
 
@@ -14,45 +17,49 @@ December 2026 Audited Research Release
    Windows:
    .venv\Scripts\activate
 
-3. Install dependencies
+3. Install application and testing dependencies
 
-   python -m pip install -r requirements.txt
-   python -m pip install -r requirements-research.txt
+   python -m pip install --upgrade pip
+   python -m pip install -r requirements-dev.txt
+   python -m pip check
 
-4. Reproduce the independent research audit
+4. Configure optional AI assistance
+
+   Copy .env.example to .env.
+
+   Configure the supported provider, model and API
+   credentials according to .env.example.
+
+   Never commit API credentials.
+
+   External LLM credentials are not required for the
+   structured analytical decision workspace.
+
+5. Reproduce the research audit
 
    python scripts/verify_project.py
 
-5. Run automated tests
+6. Run automated tests
 
-   python -m pytest tests -v
+   python -m pytest tests -q
 
-6. Launch the dashboard
+   Reference result: 202 passed.
+
+7. Launch the application from the repository root
 
    python -m streamlit run strait_of_hormuz_v2/app.py
 
-REFERENCE ENVIRONMENT
+   On macOS/Linux, if repository imports require it:
 
-Python 3.13.9
-See requirements-lock.txt for the audit environment.
+   PYTHONPATH="$PWD" python -m streamlit run strait_of_hormuz_v2/app.py
 
-VERIFIED RESEARCH RESULTS
-
-Primary simulated delay reduction: 58.98%
-Fixed-credit bounded reduction: 55.18%
-Adaptive bounded reduction: 56.33%
-
-Independent replay: 48,320 records
-Primary replay mismatches: 0
-Mathematical validation: 13/13
-Automated tests: 31 passed
+8. Open AI Decision Intelligence in the sidebar.
 
 IMPORTANT
 
-Research results are hypothetical simulation outcomes,
-not measured real-world operational improvements.
+The application is a research prototype.
+Financial results are hypothetical modeled outcomes.
+Human approval is required before implementation.
 
-External intelligence feeds depend on source availability.
-
-See docs/reproducibility.md and docs/limitations.md
-for further information.
+See docs/agentic-ai-intelligence.md and
+docs/release-verification.md for additional information.

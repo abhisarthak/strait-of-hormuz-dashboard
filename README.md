@@ -1,3 +1,171 @@
+# Agentic Maritime Decision Intelligence
+
+### Strait of Hormuz | Maritime Risk, Simulation and Economic Decision Support
+
+An end-to-end research-based decision intelligence platform
+combining historical maritime analytics, predictive modeling,
+Monte Carlo simulation, risk-aware economic optimization,
+LangGraph orchestration and retrieval-augmented AI.
+
+Developed as an extension of maritime supply chain research
+at IIT Kharagpur.
+
+## Business problem
+
+Maritime disruptions create cascading schedule delays,
+uncertain recovery requirements and financial exposure.
+
+The platform helps decision-makers evaluate:
+
+- Expected operational disruption
+- Alternative schedule recovery policies
+- Financial consequences of recovery decisions
+- Budget and tail-risk feasibility
+- Required management constraint adjustments
+- Evidence-backed management recommendations
+
+## Key validated results
+
+| Metric | Result |
+|---|---:|
+| Historical predictive dataset | 1,008 port calls |
+| Predictive dataset vessels | 178 |
+| Predictive dataset ports | 81 |
+| Simulation network | 604 port calls |
+| Simulation network vessels | 155 |
+| Simulation network ports | 19 |
+| Deterministic records independently replayed | 48,320 |
+| Deterministic replay error | 0 hours |
+| Predictive holdout MAE | 9.14 hours |
+| MAE improvement over global median | 23.26% |
+| Observed prediction interval coverage | 91.58% |
+| Reference Monte Carlo replications | 5,000 |
+| Reference stochastic call-policy outcomes | 15,100,000 |
+| Maximum reference simulated delay reduction | 76.78% |
+| Economic sensitivity configurations | 625 |
+| Reference modeled cost reduction | 28.02% |
+| Automated tests passed | 202 |
+
+## Reference business case
+
+Under the specified hypothetical disruption and
+financial assumptions:
+
+| Economic metric | Result |
+|---|---:|
+| Expected cost without recovery | USD 10,461.34 |
+| Recommended policy expected cost | USD 7,530.12 |
+| Expected modeled net benefit | USD 2,931.22 |
+| Expected modeled cost reduction | 28.02% |
+| Recovery expenditure | USD 2,000.00 |
+
+Recommended policy: P3, proportional 25% recovery.
+
+Financial values are normalized per assessed port-call
+outcome and do not represent realized company savings.
+
+## System architecture
+
+```mermaid
+flowchart TD
+    A[Historical maritime data] --> B[Data validation]
+    B --> C[Predictive intelligence]
+    B --> D[Disruption simulation]
+    D --> E[Stochastic risk analytics]
+    E --> F[Economic policy optimization]
+    C --> G[LangGraph orchestration]
+    F --> G
+    H[Research documentation] --> G
+    I[Gemini language interpretation] --> G
+    G --> J[Management decision workspace]
+    J --> K[Independent human review]
+```
+
+## Management workspace
+
+Two operating modes are available:
+
+- Structured decision workspace without an LLM requirement.
+- Natural-language AI management assistant using Gemini.
+
+The system supports policy comparison, infeasibility
+diagnostics, research evidence retrieval, analytical execution
+traces and downloadable management decision briefs.
+
+The language model interprets requests and supports
+explanations. Numerical decisions are computed by
+validated Python analytical tools.
+
+## Technology stack
+
+Python, Pandas, NumPy, SciPy, Scikit-learn, XGBoost,
+Monte Carlo simulation, LangChain, LangGraph, Gemini,
+Pydantic, Streamlit, Plotly and Pytest.
+
+## Installation
+
+Use Python 3.13.9 for the verified local environment.
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m pip install -r requirements-dev.txt
+python -m pytest tests -q
+```
+
+For the AI assistant, configure local credentials using
+the provided `.env.example` template.
+
+Never commit API keys.
+
+## Launch the application
+
+```bash
+PYTHONPATH="$PWD" python -m streamlit run strait_of_hormuz_v2/app.py
+```
+
+## Technical documentation
+
+- [Predictive intelligence](docs/predictive-intelligence.md)
+- [Stochastic intelligence](docs/stochastic-intelligence.md)
+- [Economic decision intelligence](docs/economic-decision-intelligence.md)
+- [Agentic AI intelligence](docs/agentic-ai-intelligence.md)
+- [Release verification](docs/release-verification.md)
+- [Independent research verification](docs/verification-report.md)
+- [Mathematical formulation](docs/mathematical-formulation.md)
+- [Reproducibility](docs/reproducibility.md)
+- [Research limitations](docs/limitations.md)
+
+## Research boundaries
+
+This platform is a research prototype, not a calibrated
+geopolitical forecasting system.
+
+Disruption probabilities, recovery effectiveness and
+financial assumptions require further empirical validation.
+
+Predictive dwell uncertainty remains separate from
+incremental disruption simulation.
+
+Economic optimization selects among five predefined
+recovery policies. Warehouse release optimization
+remains future research.
+
+Operational feasibility, research approval and commercial
+data-distribution permissions require independent review.
+
+All operational recommendations require human approval.
+
+---
+
+# Original Research Documentation
+
+The following section preserves the historical research
+framework, methodology and deterministic experiments.
+
+---
+
 # 🌊 Vessel Schedule Recovery under Disruptions in the Strait of Hormuz
 
 ### From Problem Understanding to Data-Driven Schedule Recovery Experiments & Decision Support
