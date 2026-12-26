@@ -39,25 +39,25 @@ MUTED = "#9FB3C8"
 
 st.markdown("""
 <style>
-:root{color-scheme:dark}
-.stApp{background:linear-gradient(135deg,#071827 0%,#0a2032 55%,#0c2b3c 100%);color:#e8f1f8}
-[data-testid="stSidebar"]{background:#081b2a;border-right:1px solid #1b4055}
+:root{color-scheme:light}
+.stApp{background:#FFFFFF;color:#172033}
+[data-testid="stSidebar"]{background:#F8FAFC;border-right:1px solid #E2E8F0}
 .block-container{padding-top:1.3rem;padding-bottom:2rem;max-width:1500px}
-h1,h2,h3{color:#eff8ff}
-.hero{background:linear-gradient(110deg,#0c2a40,#124b5b);padding:26px 30px;border:1px solid #23536a;border-radius:18px;margin-bottom:18px}
-.eyebrow{color:#65d8d1;text-transform:uppercase;letter-spacing:2px;font-size:11px;font-weight:700}
+h1,h2,h3{color:#172033}
+.hero{background:linear-gradient(110deg,#F0FDFA,#F8FAFC);padding:26px 30px;border:1px solid #CBD5E1;border-radius:18px;margin-bottom:18px}
+.eyebrow{color:#0F766E;text-transform:uppercase;letter-spacing:2px;font-size:11px;font-weight:700}
 .hero h1{font-size:31px;margin:7px 0}
-.hero p{color:#c3d7e5;margin:0}
-.card{background:#10283b;border:1px solid #23465b;border-radius:14px;padding:17px 18px;min-height:112px}
-.klabel{color:#9fb3c8;text-transform:uppercase;letter-spacing:1px;font-size:10px;font-weight:700}
-.kvalue{font-size:27px;font-weight:750;color:#f3fbff;margin-top:8px}
-.khelp{font-size:11px;color:#8fa9bc;margin-top:4px}
-.note{background:#122e40;border-left:3px solid #23c6b7;border-radius:7px;padding:12px 15px;color:#c8dce8;font-size:13px}
-.warn{background:#3a2a1c;border-left:3px solid #f4a261;border-radius:7px;padding:12px 15px;color:#f5dfc8;font-size:13px}
-.smallmuted{font-size:12px;color:#9fb3c8}
-a{color:#58d8e8!important}
-div[data-testid="stMetric"]{background:#10283b;border:1px solid #23465b;padding:13px;border-radius:12px}
-div[data-testid="stMetricLabel"]{color:#9fb3c8}
+.hero p{color:#475569;margin:0}
+.card{background:#F8FAFC;border:1px solid #E2E8F0;border-radius:14px;padding:17px 18px;min-height:112px}
+.klabel{color:#475569;text-transform:uppercase;letter-spacing:1px;font-size:10px;font-weight:700}
+.kvalue{font-size:27px;font-weight:750;color:#172033;margin-top:8px}
+.khelp{font-size:11px;color:#64748B;margin-top:4px}
+.note{background:#F0FDFA;border-left:3px solid #0F766E;border-radius:7px;padding:12px 15px;color:#134E4A;font-size:13px}
+.warn{background:#FFF7ED;border-left:3px solid #D97706;border-radius:7px;padding:12px 15px;color:#92400E;font-size:13px}
+.smallmuted{font-size:12px;color:#64748B}
+a{color:#0F766E!important}
+div[data-testid="stMetric"]{background:#F8FAFC;border:1px solid #E2E8F0;padding:13px;border-radius:12px}
+div[data-testid="stMetricLabel"]{color:#475569}
 </style>
 """, unsafe_allow_html=True)
 
@@ -117,27 +117,27 @@ def build_manager_pdf(lines, title="STRAIT OF HORMUZ | MANAGER DECISION BRIEF"):
     return bytes(pdf)
 
 def render_hormuz_map(height=720, ais_vessels=None):
-    """Dark, interactive geographic reference map; markers are not live AIS."""
+    """Interactive geographic reference map; markers are not live AIS."""
     ais_json = json.dumps(ais_vessels or [], ensure_ascii=False, default=str).replace("</", "<\\/")
     map_html = r"""<!DOCTYPE html><html><head>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
     <style>
-      html,body,#map{height:100%;width:100%;margin:0;background:#061522}
-      .leaflet-container{font:13px Inter,Arial,sans-serif;background:#061522}
-      .leaflet-control-attribution{background:rgba(5,18,30,.88)!important;color:#b7cbd8!important}
-      .leaflet-control-attribution a{color:#6edce5!important}
-      .leaflet-control-layers{background:rgba(7,24,39,.96)!important;color:#eaf4fb!important;border:1px solid #28566c!important;border-radius:9px!important;box-shadow:0 4px 18px #0008}
-      .leaflet-control-layers-separator{border-top:1px solid #34566a!important}
-      .leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#10283b;color:#eef8ff;border:1px solid #2a6076}
+      html,body,#map{height:100%;width:100%;margin:0;background:#F8FAFC}
+      .leaflet-container{font:13px Inter,Arial,sans-serif;background:#F8FAFC}
+      .leaflet-control-attribution{background:rgba(255,255,255,.94)!important;color:#475569!important}
+      .leaflet-control-attribution a{color:#0F766E!important}
+      .leaflet-control-layers{background:rgba(255,255,255,.96)!important;color:#172033!important;border:1px solid #CBD5E1!important;border-radius:9px!important;box-shadow:0 4px 18px #0002}
+      .leaflet-control-layers-separator{border-top:1px solid #E2E8F0!important}
+      .leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#FFFFFF;color:#172033;border:1px solid #CBD5E1}
       .leaflet-popup-content{line-height:1.55}
-      .map-title{position:absolute;z-index:500;top:12px;left:50px;background:rgba(7,24,39,.9);color:#eaf4fb;border:1px solid #2b6478;border-radius:9px;padding:8px 12px;font-weight:700;letter-spacing:.5px;box-shadow:0 3px 14px #0008}
-      .map-title small{display:block;color:#9fb9ca;font-weight:400;letter-spacing:0;margin-top:2px}
-      .legend{background:rgba(7,24,39,.95);color:#eaf4fb;padding:11px 13px;border:1px solid #2b6478;border-radius:9px;line-height:1.8;box-shadow:0 3px 14px #0008}
-      .legend b{color:#69dce0}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px}
+      .map-title{position:absolute;z-index:500;top:12px;left:50px;background:rgba(255,255,255,.94);color:#172033;border:1px solid #CBD5E1;border-radius:9px;padding:8px 12px;font-weight:700;letter-spacing:.5px;box-shadow:0 3px 14px #0002}
+      .map-title small{display:block;color:#64748B;font-weight:400;letter-spacing:0;margin-top:2px}
+      .legend{background:rgba(255,255,255,.95);color:#172033;padding:11px 13px;border:1px solid #CBD5E1;border-radius:9px;line-height:1.8;box-shadow:0 3px 14px #0002}
+      .legend b{color:#0F766E}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px}
       .port-label{color:#f3fbff;text-shadow:0 1px 4px #00101c,1px 0 4px #00101c,-1px 0 4px #00101c;font-weight:700;white-space:nowrap;font-size:12px}
       .checkpoint-label{color:#ffd18a;text-shadow:0 1px 4px #00101c,1px 0 4px #00101c;font-weight:700;white-space:nowrap;font-size:11px}
-      .leaflet-control-scale-line{background:rgba(7,24,39,.8);color:#eaf4fb;border-color:#d5e7f2}
+      .leaflet-control-scale-line{background:rgba(255,255,255,.90);color:#172033;border-color:#CBD5E1}
     </style></head><body><div id="map"></div>
     <div class="map-title">STRAIT OF HORMUZ <small>Ports · approaches · illustrative transit corridor</small></div>
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script>

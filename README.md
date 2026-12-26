@@ -24,6 +24,22 @@ The platform helps decision-makers evaluate:
 - Required management constraint adjustments
 - Evidence-backed management recommendations
 
+## Product demonstration
+
+### Maritime Intelligence Dashboard
+
+![Maritime Intelligence Dashboard](docs/images/dashboard-overview.png)
+
+The operational overview presents source-attributed maritime
+status, research dataset coverage and geographic intelligence.
+
+The application distinguishes operational disruption from
+formal legal closure and separates observed information
+from hypothetical simulation results.
+
+The screenshot represents a dated application demonstration,
+not an independently verified live operational assessment.
+
 ## Key validated results
 
 | Metric | Result |
